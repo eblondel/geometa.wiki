@@ -1,4 +1,4 @@
-# geometa – Facilities to write and read OGC/ISO 19115/19139 geographic metadata in R
+# geometa – Facilities to write and read OGC/ISO geographic metadata in R
 
 
 Facilities for write and read ISO/OGC geographic metadata
