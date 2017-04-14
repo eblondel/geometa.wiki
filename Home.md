@@ -26,18 +26,21 @@ If you wish to sponsor geometa, do not hesitate to [contact me](mailto:emmanuel.
 [**6. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
+
 ### 1. Overview and vision
 ***
 
 Until now, equivalent tools were existing for other programming languages (e.g. Java, Python) but not in R. [geometa](https://github.com/eblondel/geometa) intends to provide facilities to write and read OGC/ISO 19115/19139 geographic metadata in R, the latter metadata that can then be published in catalogues such as Geonetwork (e.g. with package [geonapi](https://github.eblondel/geonapi))
 
 <a name="package_status"/>
+
 ### 2. Development status
 ***
 
 TBD
 
 <a name="package_credits"/>
+
 ### 3. Credits
 ***
 
@@ -48,11 +51,13 @@ Package distributed under MIT license.
 If you use ``geometa``, i would be very grateful if you can add a citation in your published work. By citing ``geometa``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. You can get the preferred citation by running ```citation("geometa)``` in R.
 
 <a name="user_guide"/>
+
 ### 4. User guide
 ***
 
 <a name="install_guide"/>
-#### 4.1 How to install geosapi in R
+
+#### 4.1 How to install geometa in R
 
 For now, the package can be installed from Github
 ```R
@@ -66,21 +71,26 @@ install_github("eblondel/geometa")
 ```
 
 <a name="encoding"/>
+
 #### 4.2 Metadata encoding
 
 TBD
 
 <a name="decoding"/>
+
 #### 4.3 Metadata decoding
 
 TBD
 
 <a name="package_api"/>
+
 ### 5. API documentation
+***
 
 TBD
 
 <a name="package_issues"/>
+
 ### 6. Issue reporting
 ***
 
