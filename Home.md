@@ -22,8 +22,7 @@ If you wish to sponsor geometa, do not hesitate to [contact me](mailto:emmanuel.
 &nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.2 Metadata encoding](#encoding)<br/>
 &nbsp;&nbsp;&nbsp;[4.3 Metadata decoding](#decoding)<br/>
-[**5. API Documentation**](#package_api)<br/>
-[**6. Issue reporting**](#package_issues)<br/>
+[**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
 
@@ -323,16 +322,9 @@ md <- ISOMetadata$new(xml = xml)
 
 ```
 
-<a name="package_api"/>
-
-### 5. API documentation
-***
-
-TBD
-
 <a name="package_issues"/>
 
-### 6. Issue reporting
+### 5. Issue reporting
 ***
 
 Issues can be reported at https://github.com/eblondel/geometa/issues
