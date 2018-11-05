@@ -11,13 +11,6 @@ Facilities for write and read ISO/OGC geographic metadata
 
 If you wish to sponsor geometa, do not hesitate to [contact me](mailto:emmanuel.blondel1@gmail.com) 
 
-You are also invited to check the _crowdfunding_ campaigns currently opened to help for the ``geometa`` development:
-
-Activity|GitHub issue|Link
------------|------------|----
-ISO 19115/19139 Multi-language support|[#104](https://github.com/eblondel/geometa/issues/104)|[Contribute to Cotizup crowdfunding](https://www.cotizup.com/geometa-1&?hl=en)
-INSPIRE metadata validation module|[#105](https://github.com/eblondel/geometa/issues/105)|[Contribute to Cotizup crowdfunding](https://www.cotizup.com/geometa-2?hl=en)
-
 ***
 
 **Table of contents**
