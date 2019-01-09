@@ -73,7 +73,7 @@ install_github("eblondel/geometa")
 
 #### 4.2 Metadata encoding
 
-All ISO element classes provided by ```geometa`` extend an abstract classs name ``ISOMetadataElement`` come with a simple ``encode()`` method to convert the object into its XML form (specified by the ISO 19139 specification).
+All ISO element classes provided by ``geometa`` extend an abstract classs name ``ISOMetadataElement`` come with a simple ``encode()`` method to convert the object into its XML form (specified by the ISO 19139 specification).
 
 For example, a simple ``ISOGeographicBoundingBox`` element will be converted as below:
 
