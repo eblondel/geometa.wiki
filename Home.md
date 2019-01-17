@@ -1,7 +1,7 @@
 # geometa – Facilities to write and read OGC/ISO geographic metadata in R
 
 
-Facilities for write and read ISO/OGC geographic metadata
+R tools to write, read & validate geographic metadata (OGC/ISO 19110, 19115, 19119, 19136 and 19139)
 
 * R object-oriented model for OGC/ISO 19115/19139 geographic metadata
 * Capacity to **write** ISO 19139 geographic metadata (XML format _encoding_)
