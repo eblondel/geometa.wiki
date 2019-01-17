@@ -11,6 +11,11 @@ Facilities for write and read ISO/OGC geographic metadata
 
 If you wish to sponsor geometa, do not hesitate to [contact me](mailto:emmanuel.blondel1@gmail.com) 
 
+Many thanks to the following organizations that have provided fundings for strenghtening the ``geometa`` package:
+
+<a href="http://www.fao.org"><img src="http://www.fao.org/figis/website/assets/images/templates/shared/faologo/en.png" width="180" height="60"></a>
+
+
 ***
 
 **Table of contents**
