@@ -25,8 +25,10 @@ Many thanks to the following organizations that have provided fundings for stren
 [**3. Credits**](#package_credits)<br/>
 [**4. User guide**](#user_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
-&nbsp;&nbsp;&nbsp;[4.2 Metadata encoding](#encoding)<br/>
-&nbsp;&nbsp;&nbsp;[4.3 Metadata decoding](#decoding)<br/>
+&nbsp;&nbsp;&nbsp;[4.2 Write metadata (encoding)](#encoding)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.1 List of metadata classes](#encoding-classes)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.2 Write ISO 19139 XML from geometa](#encoding-principle)<br/>
+&nbsp;&nbsp;&nbsp;[4.3 Read metadata (decoding)](#decoding)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
@@ -34,14 +36,25 @@ Many thanks to the following organizations that have provided fundings for stren
 ### 1. Overview and vision
 ***
 
-Until now, equivalent tools were existing for other programming languages (e.g. Java, Python) but not in R. [geometa](https://github.com/eblondel/geometa) intends to provide facilities to write and read OGC/ISO 19115/19139 geographic metadata in R, the latter metadata that can then be published in catalogues such as Geonetwork (e.g. with package [geonapi](https://github.eblondel/geonapi))
+Until now, equivalent tools were existing for other programming languages (e.g. Java, Python) but not in R. However, R is still one of the preferred languages of the data management community. The increasing amount of data and metadata to produce requires tools to easily manage metadata description, from its production to its publication on catalogues.
+
+[geometa](https://github.com/eblondel/geometa) intends to provide facilities to write and read OGC/ISO geographic metadata in R, covering various ISO metadata standards and its XML format (ISO 191139): ISO 19115 (dataset metadata), ISO 19119 (service metadata), ISO 19110 (Feature Catalogue) but also ISO 19136 (GML - Geographic Markup Language).
+
+Metadata produced with [geometa](https://github.com/eblondel/geometa) can then be published in catalogues such as Geonetwork, e.g. through its API with package [geonapi](https://github.com/eblondel/geonapi) or through standard OGC Catalogue Service for the Web (CSW) protocol using package [ows4R](https://github.com/eblondel/ows4R).
 
 <a name="package_status"/>
 
 ### 2. Development status
 ***
 
-TBD
+The package is under active developmennt on [Github](https://github.com/eblondel/geometa) and regular releases are done on [CRAN](https://cran.r-project.org/package=geometa).
+
+The present focus of ``geometa`` is on the following activities:
+* support of multi-lingual metadata
+* provide facilities to validate metadata sheets according to INSPIRE directive & ISO profile schemas
+* completeness of ISO 19115:2003, 19115-2 and 19139:2015, and related standards (ISO 19119, ISO 19110)
+* increase R native support of ISO 19136 (GML) in geometa
+* provide adapters with other metadata formats such as EML and NetCDF-CF
 
 <a name="package_credits"/>
 
@@ -52,7 +65,7 @@ TBD
 
 Package distributed under MIT license.
 
-If you use ``geometa``, i would be very grateful if you can add a citation in your published work. By citing ``geometa``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. You can get the preferred citation by running ```citation("geometa)``` in R.
+If you use ``geometa``, i would be very grateful if you can add a citation in your published work. By citing ``geometa``, beyond acknowledging the work, you contribute to make it more visible and guarantee its growing and sustainability. [geometa](https://github.com/eblondel/geometa) can be cited with its DOI: https://doi.org/10.5281/zenodo.1184892
 
 <a name="user_guide"/>
 
@@ -63,7 +76,15 @@ If you use ``geometa``, i would be very grateful if you can add a citation in yo
 
 #### 4.1 How to install geometa in R
 
-For now, the package can be installed from Github
+**To install ``geometa`` from CRAN**
+
+```R
+install.packages("geometa")
+```
+
+**To install ``geometa`` from Github**
+
+Install devtools package:
 ```R
 install.packages("devtools")
 ```
@@ -78,7 +99,19 @@ install_github("eblondel/geometa")
 
 #### 4.2 Metadata encoding
 
-All ISO element classes provided by ``geometa`` extend an abstract classs name ``ISOMetadataElement`` come with a simple ``encode()`` method to convert the object into its XML form (specified by the ISO 19139 specification).
+<a name="encoding-classes"/>
+
+##### 4.2.1 List of metadata classes
+
+[geometa](https://github.com/eblondel/geometa) suggests a simple _object-oriented_ model where the R user can create objects from the ISO/OGC metadata standards.
+
+TODO listing of classes
+
+<a name="encoding-principle"/>
+
+##### 4.2.2 Write ISO 19139 XML from geometa
+
+All ISO element classes provided by ``geometa`` extend an abstract class named ``ISOAbstractObject`` that comes with a simple ``encode()`` method to convert the object into its XML form (specified by the ISO 19139 standard).
 
 For example, a simple ``ISOGeographicBoundingBox`` element will be converted as below:
 
