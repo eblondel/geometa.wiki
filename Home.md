@@ -1,11 +1,14 @@
 # geometa – Facilities to write and read OGC/ISO geographic metadata in R
 
 
-R tools to write, read & validate geographic metadata (OGC/ISO 19110, 19115, 19119, 19136 and 19139)
-
-* R object-oriented model for OGC/ISO 19115/19139 geographic metadata
+The [geometa](https://github.com/eblondel/geometa) R package offers tools for managing ISO/OGC geographic metadata, including ISO 19115, 19110, and 19119 through the ISO 19139 XML format. This also extends to the Geographic Markup Language (GML – ISO 19136) used for describing geographic data. The main features of ``geometa`` include:
+* a R object-oriented model for OGC/ISO geographic metadata classes covering ISO 19115, 19110, 19119 and 19136 standards
 * Capacity to **write** ISO 19139 geographic metadata (XML format _encoding_)
 * Capacity to **read** ISO 19139 geographic metadata (XML format _decoding_)
+* Capacity to **validate** ISO 19139 geographic metadata documents produced with geometa, including a ISO/OGC validator (based on ISO 19139 schemas), and an INSPIRE metadata validator (interacting with the INSPIRE online metadata validator)
+* Capacity to **convert** metadata objects from/to other metadata languages of interest such as NetCDF-CF (with ``ncdf4`` package) and EML (with ``EML``/``emld`` packages)
+
+The use of geometa in combination with publication tools such as [ows4R](https://github.com/eblondel/ows4R) and [geosapi](https://github.com/eblondel/geosapi) fosters the use of R software to ease the management and publication of metadata documents and related datasets in web catalogues, and then allows to move forward with a real R implementation of spatial data management plans based on FAIR (Findable, Accessible Interoperable and Reusable) principles. Orchestration tools of such spatial data management plans are under active development in the [geoflow](https://github.com/eblondel/geoflow) project. 
 
 ***
 
