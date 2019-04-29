@@ -31,7 +31,9 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;[4.2 Write metadata (encoding)](#encoding)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.1 List of metadata classes](#encoding-classes)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.2 Write ISO 19139 XML from geometa](#encoding-principle)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.3 Validate ISO 19139 XML from geometa](#encoding-validation)<br/>
 &nbsp;&nbsp;&nbsp;[4.3 Read metadata (decoding)](#decoding)<br/>
+&nbsp;&nbsp;&nbsp;[4.4 Convert metadata (mapping)](#mapping)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
 
 <a name="package_overview"/>
@@ -108,11 +110,13 @@ install_github("eblondel/geometa")
 
 [geometa](https://github.com/eblondel/geometa) suggests a simple _object-oriented_ model where the R user can create objects from the ISO/OGC metadata standards.
 
-TODO listing of classes
+The geometa project references all ISO/OGC metadata classes in its [inventory](https://github.com/eblondel/geometa/blob/master/inst/extdata/coverage/geometa_coverage_inventory.csv). You can check if a particular class is implemented in geometa by checking this inventory (columns ``geometa_class`` / ``in_geometa``)
+
+A summary of ISO/OGC standard classes coverage is available [here](https://github.com/eblondel/geometa/blob/master/inst/extdata/coverage/geometa_coverage_summary.csv), and will be updated each time new classes will be added to ``geometa``. The perspective is naturally to reach 100% coverage of the standards implemented by ``geometa``.
 
 <a name="encoding-principle"/>
 
-##### 4.2.2 Write ISO 19139 XML from geometa
+##### 4.2.2 Write ISO 19139 XML metadata documents
 
 All ISO element classes provided by ``geometa`` extend an abstract class named ``ISOAbstractObject`` that comes with a simple ``encode()`` method to convert the object into its XML form (specified by the ISO 19139 standard).
 
@@ -124,7 +128,7 @@ bbox_xml <- bbox$encode()
 ```
 Hence, with the ``encode()``, you can check that each metadata element you want to add is correctly encoded as XML, before adding the final metadata XML to your favorite metadata catalogue.
 
-The below example provides a complete ISOMetadata creation and its encoding to XML.
+The below example provides a complete ``ISOMetadata`` creation and its encoding to XML.
 
 ```R
 #Create an ISO metadata and encode it as XML
@@ -378,7 +382,7 @@ For further examples, please use the standard R documentation available within t
 
 <a name="decoding"/>
 
-#### 4.3 Metadata decoding
+#### 4.3 Read ISO 19139 metadata documents (decoding)
 
 With ``geometa``, it is very easy to read an metadata XML into a ``ISOMetadata`` object, as illustrated in the below example:
 
@@ -394,6 +398,12 @@ md <- ISOMetadata$new(xml = xml)
 #... and then modify whatever you want in md with geometa ISO API!
 
 ```
+
+<a name="mapping"/>
+
+#### 4.3 Convert metadata objects from/to other metadata languages (mapping)
+
+TODO
 
 <a name="package_issues"/>
 
