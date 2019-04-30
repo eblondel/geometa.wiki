@@ -392,6 +392,10 @@ xml <- md$encode()
 
 For further examples, please use the standard R documentation available within the package, e.g. ?ISOMetadata
 
+<a name="encoding-validation"/>
+
+##### 4.2.3 Validate ISO 19139 XML metadata documents
+
 <a name="decoding"/>
 
 #### 4.3 Read ISO 19139 metadata documents (decoding)
@@ -415,7 +419,37 @@ md <- ISOMetadata$new(xml = xml)
 
 #### 4.3 Convert metadata objects from/to other metadata languages (mapping)
 
-TODO
+``geometa`` offers the capacity to convert objects from/to other metadata languages. The object is to provide a generic interoperable mechanism to convert R metadata objects from one metadata standard to another.
+
+At now the focus was given on the mapping between ISO/OGC metadata (modeled in R by [geometa](https://github.com/eblondel/geometa)) covering core business metadata elements with two widely used metadata formats which are:
+* NetCDF-CF Conventions - Climate and Forecast conventions - (modeled in R with [ncdf4](https://cran.r-project.org/package=ncdf4))
+* EML (Ecological Metadata Language) (modeled in R with [EML](https://github.com/ropensci/EML) and [emld](https://github.com/ropensci/emld))
+
+The formats for which conversion is enabled can be listed with the R function ``getMappingFormats(pretty = TRUE)``. The column ``from`` indicates if conversion **from** the specified format can be operated (reading), and the column ``to`` indicates if conversion **to** the specified format can be operated (writing).
+
+The conversion between one metadata object to another is done with the generic method ``as`` in this way:
+
+```R
+target_object <- as(source_object, "format")
+```
+For example, to convert an object ``md`` of class ``ISOMetadata`` from [geometa](https://github.com/eblondel/geometa) to an object of class ``emld`` (using [EML](https://github.com/ropensci/EML) and [emld](https://github.com/ropensci/emld)), we will run the below R code:
+
+```R
+my_emld <- as(md, "emld")
+```
+
+Reversely, we can create an ``ISOMetadata`` object from an ``emld`` object:
+
+```R
+my_geometa_object <- as(my_emld, "ISOMetadata")
+```
+For a NetCDF-CF object in package [ncdf4](https://cran.r-project.org/package=ncdf4), we can create an object of class ``ISOMetadata``:
+
+```R
+nc <- ncdf4::nc_open("http://gsics.eumetsat.int/thredds/dodsC/DemoLevel1B25Km/W_XX-EUMETSAT-Darmstadt,SURFACE+SATELLITE,METOPA+ASCAT_C_EUMP_20131231231800_37368_eps_o_125_l1.nc")
+test_ogc_cf <- as(nc, "ISOMetadata")
+```
+
 
 <a name="package_issues"/>
 
