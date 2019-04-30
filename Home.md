@@ -32,6 +32,8 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.1 List of metadata classes](#encoding-classes)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.2 Write ISO 19139 XML from geometa](#encoding-principle)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.3 Validate ISO 19139 XML from geometa](#encoding-validation)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[ISO 19139 compliance](#encoding-validation-iso)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[INSPIRE compliance](#encoding-validation-inspire)<br/>
 &nbsp;&nbsp;&nbsp;[4.3 Read metadata (decoding)](#decoding)<br/>
 &nbsp;&nbsp;&nbsp;[4.4 Convert metadata (mapping)](#mapping)<br/>
 [**5. Issue reporting**](#package_issues)<br/>
@@ -398,7 +400,7 @@ For further examples, please use the standard R documentation available within t
 
 <a name="encoding-validation-iso"/>
 
-###### ISO 19139 XML schemas validity
+###### ISO 19139 compliance
 By default the function ``$encode()`` available in all geometa classes will perform validation against ISO 19139 XML schemas (parameter ``validate`` set to TRUE by default), as non-blocking in case the metadata produced is not valid. It is possible to make the non-validity blocking by specifying the parameter ``strict`` as TRUE).
 
 The validity status will be reported as footer (as XML comments) of the XML Metadata document produced:
