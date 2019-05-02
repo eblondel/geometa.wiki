@@ -30,7 +30,9 @@ Many thanks to the following organizations that have provided fundings for stren
 &nbsp;&nbsp;&nbsp;[4.1 Installation](#install_guide)<br/>
 &nbsp;&nbsp;&nbsp;[4.2 Write metadata (encoding)](#encoding)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.1 List of metadata classes](#encoding-classes)<br/>
-&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.2 Write ISO 19139 XML from geometa](#encoding-principle)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.2 Write ISO 19139 XML from geometa](#encoding)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├ [Methodology to write metadata with geometa](#encoding-principle)<br/>
+&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ [Write multi-lingual metadata](#encoding-i18n)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;[4.2.3 Validate ISO 19139 XML from geometa](#encoding-validation)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;├ [ISO 19139 compliance](#encoding-validation-iso)<br/>
 &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;└ [INSPIRE compliance](#encoding-validation-inspire)<br/>
@@ -128,9 +130,13 @@ A summary of ISO/OGC standard classes coverage is computed and updated each time
 |GML 3.2.1 Coverage (OGC GMLCOV)      |OGC GML Coverage Implementation Schema                                              |GMLCOV    |[![GML 3.2.1 Coverage (OGC GMLCOV)](https://img.shields.io/badge/-100%25-4a4ea8.svg)](https://github.com/eblondel/geometa)      |         1|       0|
 |GML 3.3 Referenceable Grid (OGC GML) |OGC GML Referenceable Grid                                                          |GMLRGRID  |[![GML 3.3 Referenceable Grid (OGC GML)](https://img.shields.io/badge/-100%25-4a4ea8.svg)](https://github.com/eblondel/geometa) |         5|       0|
 
-<a name="encoding-principle"/>
+<a name="encoding"/>
 
 ##### 4.2.2 Write ISO 19139 XML metadata documents
+
+<a name="encoding-principle"/>
+
+###### Methodology how to write metadata with geometa
 
 All ISO element classes provided by ``geometa`` extend an abstract class named ``ISOAbstractObject`` that comes with a simple ``encode()`` method to convert the object into its XML form (specified by the ISO 19139 standard).
 
@@ -393,6 +399,58 @@ xml <- md$encode()
 ```
 
 For further examples, please use the standard R documentation available within the package, e.g. ?ISOMetadata
+
+<a name="encoding-i18n"/>
+
+###### Write multi-lingual metadata
+
+To write a multi-lingual metadata document, the pre-requisite is to define the ``locales`` that this metadata document will handle, and the default locale of the document. Let's assume that we want to have a metadata document written with all six UN official languages (English, French, Spanish, Chinese, Rusian, Arabic). The main metadata object will be writen as follows:
+
+```R
+  md <- ISOMetadata$new()
+  eng <- ISOLocale$new()
+  eng$setId("EN")
+  eng$setLanguage("EN")
+  eng$setCharacterSet("utf8")
+  md$addLocale(eng)
+  fr <- ISOLocale$new()
+  fr$setId("FR")
+  fr$setLanguage("FR")
+  fr$setCharacterSet("utf8")
+  md$addLocale(fr)
+  esp <- ISOLocale$new()
+  esp$setLanguage("ES")
+  esp$setCharacterSet("utf8")
+  md$addLocale(esp)
+  chi <- ISOLocale$new()
+  chi$setLanguage("ZH")
+  chi$setCharacterSet("utf8")
+  md$addLocale(chi)
+  ru <- ISOLocale$new()
+  ru$setLanguage("RU")
+  ru$setCharacterSet("utf8")
+  md$addLocale(ru)
+  ar <- ISOLocale$new()
+  ar$setLanguage("AR")
+  ar$setCharacterSet("utf8")
+  md$addLocale(ar)
+```
+
+Then, in order to add multi-language properties, for each R associated to a metadata property subject to multi-language, a ``locales`` parameter allows to define the language translations for this property. For a given class, to know if a property is subject to multi-language, you should check the R documentation of this class. The ``locales`` should be a list named with the language codes specified as locales in the metadata document (here ``EN``, ``FR``, ``ES``, ``AR``, ``ZH, and ``RU``). Here below is an example where we want to specify locales for the abstract of a metadata data identification block:
+
+```R
+ident <- ISODataIdentification$new()
+  ident$setAbstract(
+    "abstract",
+    locales = list(
+      EN = "abstract",
+      FR = "résumé",
+      ES = "resumen",
+      AR = "ملخص",
+      RU = "резюме",
+      ZH = "摘要"
+    ))
+```
 
 <a name="encoding-validation"/>
 
