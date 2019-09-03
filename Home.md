@@ -148,7 +148,7 @@ bbox_xml <- bbox$encode()
 ```
 Hence, with the ``encode()``, you can check that each metadata element you want to add is correctly encoded as XML, before adding the final metadata XML to your favorite metadata catalogue.
 
-The below example provides a complete ``ISOMetadata`` creation and its encoding to XML.
+The below example provides a complete ``ISOMetadata`` creation and its encoding to XML. The full R code can also be found [here](https://github.com/eblondel/geometa/blob/master/inst/extdata/examples/metadata.R).
 
 ```R
 #Example of ISO 19115/19139 metadata generated with geometa
